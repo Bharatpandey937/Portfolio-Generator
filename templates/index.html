@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Portfolio Generator</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Portfolio Generator</h1>
+
+        <div class="upload_box">
+
+            <label for="user_resume">
+                Upload Your Resume
+            </label>
+
+            <input
+                type="file"
+                id="user_resume"
+                accept=".txt"
+            >
+
+            <input
+                type="submit"
+                value="Generate Portfolio"
+                onclick="send()"
+            >
+
+        </div>
+
+    </div>
+
+<script> async function send(){ 
+    const file=document.getElementById("user_resume").files[0];
+    if (!file){ 
+        alert("select a txt file first")
+    
+    };
+    const formData=new FormData(); 
+    
+    formData.append("file", file);
+
+    const response = await fetch("/upload",
+        { 
+            method: "POST", 
+            body: formData 
+        });
+const result = await response.text();
+
+document.open();
+document.write(result);
+document.close();
+}
+
+</script>
+
+</body>
+</html>
